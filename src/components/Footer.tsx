@@ -1,5 +1,7 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Facebook, Instagram, Twitter, Youtube, MapPin, Phone, Mail } from "lucide-react"
+import { PAM_SLOGAN, PAM_MOTTO } from "@/app/lib/site-content"
 
 export function Footer() {
   return (
@@ -7,13 +9,21 @@ export function Footer() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
           <div className="space-y-8">
-            <Link href="/" className="flex flex-col items-start group">
-              <span className="text-4xl font-black uppercase tracking-tighter leading-[0.8] text-white group-hover:text-[#E9A7BC] transition-colors">
-                PAM<br />NETWORK
-              </span>
+            <Link href="/" aria-label="PAM Network home" className="flex flex-col items-start group">
+              <Image
+                src="/pam-logo.svg"
+                alt="PAM Network logo — Papas and Mamas Association. School Fellowships Matter."
+                width={128}
+                height={128}
+                unoptimized
+                className="h-32 w-32 transition-transform group-hover:scale-105"
+              />
             </Link>
-            <p className="text-white/60 leading-relaxed font-body text-lg">
-              Raising spiritual parents, nurturing a generation rooted in faith, character and service.
+            <p className="text-white leading-relaxed font-body text-lg font-semibold">
+              {PAM_SLOGAN}.
+            </p>
+            <p className="text-[#E9A7BC] leading-relaxed font-body text-lg font-semibold uppercase tracking-widest">
+              {PAM_MOTTO}
             </p>
             <div className="flex space-x-8">
               <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-[#E9A7BC] transition-all hover:scale-110"><Facebook className="h-6 w-6" /></Link>
@@ -39,11 +49,11 @@ export function Footer() {
           <div>
             <h3 className="text-xl font-black mb-8 uppercase text-[#E9A7BC] tracking-widest">What We Do</h3>
             <ul className="space-y-4 text-white/60 font-body text-lg">
-              <li>Mentorship &amp; Discipleship</li>
+              <li>Mentorship</li>
               <li>Leadership Development</li>
-              <li>Family &amp; Marriage Enrichment</li>
-              <li>Community &amp; Social Concern</li>
-              <li>Prayer &amp; Pastoral Care</li>
+              <li>Discipleship</li>
+              <li>Prayer</li>
+              <li>Collaboration &amp; Strategic Partnerships</li>
             </ul>
           </div>
 
@@ -67,7 +77,7 @@ export function Footer() {
         </div>
 
         <div className="mt-24 pt-12 border-t border-white/5 text-center text-sm text-white/30 uppercase tracking-[0.2em]">
-          <p>© {new Date().getFullYear()} Papas and Mamas Network. Built with purpose.</p>
+          <p>© {new Date().getFullYear()} Papas and Mamas Network. {PAM_MOTTO}.</p>
         </div>
       </div>
     </footer>
