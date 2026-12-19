@@ -1,10 +1,11 @@
 import { HeroSlide } from '@/components/RotatingHero';
 import { siteImages } from '@/app/lib/gallery-albums';
+import { PAM_SLOGAN } from '@/app/lib/site-content';
 
 export const heroSlides: HeroSlide[] = [
   {
-    eyebrow: 'WE EXIST TO RAISE UP SPIRITUAL PARENTS WHO',
-    lines: ['Raise a Generation', 'Rooted in Christ'],
+    eyebrow: PAM_SLOGAN,
+    lines: ['School Fellowships', 'Matter.'],
     image: siteImages.heroSlides[0],
   },
   {

@@ -5,8 +5,8 @@ import { Footer } from '@/components/Footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Papas and Mamas Network | Raising Spiritual Parents',
-  description: 'Papas and Mamas Network (PAM) mentors young people, families and emerging leaders through intentional spiritual parenting.',
+  title: 'Papas and Mamas Network | No Papa or Mama Should Stand Alone',
+  description: 'PAM Network (Papas and Mamas Association) brings together Papas and Mamas, Christian Union, Scripture Union and Campus Fellowship leaders across Uganda. School Fellowships Matter.',
 };
 
 export default function RootLayout({

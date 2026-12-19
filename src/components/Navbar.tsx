@@ -2,9 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { PAM_MOTTO } from "@/app/lib/site-content"
 
 const navLinks = [
   { name: "About Us", href: "/about" },
@@ -29,6 +31,7 @@ export function Navbar() {
           <div className="flex h-10 items-center justify-between text-[11px] uppercase tracking-[0.15em] text-white/50 whitespace-nowrap">
             <div className="flex items-center space-x-8">
               <span>Kampala, Uganda</span>
+              <span className="hidden xl:inline text-[#FFB800]/90">{PAM_MOTTO}</span>
               <span className="hidden lg:inline">+256 7XX XXX XXX</span>
             </div>
             <div className="flex items-center space-x-8">
@@ -44,22 +47,15 @@ export function Navbar() {
           <div className="flex items-center">
             {/* Logo - Far Left */}
             <Link href="/" aria-label="PAM Network home" className="flex items-center mr-6 xl:mr-10 group">
-              <svg 
-                width="36" 
-                height="36" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="white" 
-                strokeWidth="1.5" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-                className="group-hover:opacity-80 transition-opacity"
-              >
-                <path d="M12 3a4 4 0 0 1 4 4M12 3a4 4 0 0 0-4 4" />
-                <path d="M4 18c1-1 3-2 5-2s3 1 4 2" />
-                <path d="M20 18c-1-1-3-2-5-2s-3 1-4 2" />
-                <path d="M12 12v2" opacity="0.3" />
-              </svg>
+              <Image
+                src="/pam-logo.svg"
+                alt="PAM Network logo — Papas and Mamas Association"
+                width={52}
+                height={52}
+                priority
+                unoptimized
+                className="h-[52px] w-[52px] shrink-0 transition-transform group-hover:scale-105"
+              />
             </Link>
 
             {/* Desktop Links */}

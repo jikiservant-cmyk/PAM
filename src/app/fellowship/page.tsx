@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Users, Mail, Phone, MapPin, Building2, ArrowRight, ShieldCheck, LogOut } from 'lucide-react';
+import { Users, Mail, Phone, MapPin, Building2, ArrowRight, ArrowDown, ShieldCheck, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -26,6 +26,8 @@ import {
   type Fellowship,
 } from '@/app/lib/fellowship-store';
 import { siteImages } from '@/app/lib/gallery-albums';
+import { JoinFellowship } from '@/components/JoinFellowship';
+import { PAM_FELLOWSHIP_SIGNUP_URL } from '@/app/lib/site-content';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -53,6 +55,13 @@ export default function FellowshipPage() {
   const [signInEmail, setSignInEmail] = React.useState('');
   const [current, setCurrent] = React.useState<Fellowship | null>(null);
   const [busy, setBusy] = React.useState(false);
+
+  // When a sign-up link is set in site-content.ts it takes over from the
+  // built-in registration form below: embed links render inline, normal
+  // share links are opened by the "Sign here" button.
+  const signupUrl = PAM_FELLOWSHIP_SIGNUP_URL.trim();
+  const hasSignupUrl = signupUrl.length > 0;
+  const isEmbedSignup = signupUrl.includes('embedded=true');
 
   // Read the stored session after mount only, so server and client markup match.
   React.useEffect(() => {
@@ -187,7 +196,39 @@ export default function FellowshipPage() {
         </div>
       </section>
 
-      <section className="py-24">
+      {isEmbedSignup ? (
+        /* Embedded sign-up form (shown once the link is pasted in site-content.ts) */
+        <JoinFellowship variant="embed" />
+      ) : hasSignupUrl ? (
+        /* Normal sign-up link — the CTA button opens it in a new tab */
+        <JoinFellowship variant="cta" />
+      ) : (
+        /* "Sign here" banner — scrolls to the built-in form below */
+        <section className="bg-[#FFB800] text-[#2D2B44] py-14">
+          <div className="container mx-auto px-6 md:px-12 text-center space-y-5">
+            <span className="block text-xs font-black uppercase tracking-[0.35em]">
+              Sign Here
+            </span>
+            <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight">
+              Want your fellowship to join PAM Network?
+            </h2>
+            <p className="font-body text-lg text-[#2D2B44]/75 max-w-2xl mx-auto leading-relaxed">
+              No Papa or Mama should stand alone. Fill in the sign-up form
+              below to connect your fellowship with Papas and Mamas, mentors
+              and churches across Uganda.
+            </p>
+            <a
+              href="#register"
+              className="inline-flex items-center gap-2 bg-[#2D2B44] text-white font-black uppercase tracking-widest text-sm px-8 h-14 rounded-full hover:bg-[#2D2B44]/90 transition-colors"
+            >
+              Sign up your fellowship <ArrowDown className="h-5 w-5" />
+            </a>
+          </div>
+        </section>
+      )}
+
+      {!hasSignupUrl && (
+      <section id="register" className="py-24 scroll-mt-24">
         <div className="container mx-auto px-6 md:px-12 max-w-5xl">
           <div className="text-center mb-16 space-y-6">
             <KineticHeadline
@@ -336,6 +377,7 @@ export default function FellowshipPage() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }
